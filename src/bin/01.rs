@@ -8,20 +8,16 @@ pub fn part_one(input: &str) -> Option<u64> {
         let id: u64 = line.parse().unwrap();
         *occurencies.entry(id).or_default() += 1;
     }
-    let mut entries: Vec<(u64, u64)> = occurencies
-        .iter()
-        .map(|entry| (*entry.0, *entry.1))
-        .collect();
+    let mut entries: Vec<(u64, u64)> = occurencies.into_iter().collect();
     entries.sort_by_key(|(_id, count)| *count);
-    let entries = entries
-        .last_chunk::<3>()
-        .unwrap()
-        .iter()
-        .map(|e| e.0)
-        .reduce(|acc, e| acc * e);
-    println!("{entries:?}");
-
-    entries
+    Some(
+        entries
+            .iter()
+            .rev()
+            .take(3)
+            .map(|(id, _count)| id)
+            .product(),
+    )
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
@@ -30,19 +26,9 @@ pub fn part_two(input: &str) -> Option<u64> {
         let id: u64 = line.parse().unwrap();
         *occurencies.entry(id).or_default() += 1;
     }
-    let mut entries: Vec<(u64, u64)> = occurencies
-        .iter()
-        .map(|entry| (*entry.0, *entry.1))
-        .collect();
+    let mut entries: Vec<(u64, u64)> = occurencies.into_iter().collect();
     entries.sort_by_key(|(_id, count)| *count);
-    let entries = entries
-        .first_chunk::<3>()
-        .unwrap()
-        .iter()
-        .map(|e| e.0)
-        .reduce(|acc, e| acc * e);
-
-    entries
+    Some(entries.iter().take(3).map(|(id, _count)| id).product())
 }
 
 #[cfg(test)]
